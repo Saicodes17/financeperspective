@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Us — Finance Perspective</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink:    #0d1117;
+      --mid:    #3d4451;
+      --muted:  #7a8394;
+      --rule:   #e2e6ed;
+      --paper:  #f7f8fa;
+      --white:  #ffffff;
+      --gold:   #c9a84c;
+      --gold-lt:#e8d18a;
+      --teal:   #1a6b5a;
+      --teal-lt:#eaf3f0;
+      --serif:  'Playfair Display', Georgia, serif;
+      --sans:   'DM Sans', system-ui, sans-serif;
+      --radius: 6px;
+      --shadow: 0 2px 20px rgba(0,0,0,.07);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--sans); color: var(--ink); background: var(--white); line-height: 1.6; }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: var(--white);
+      border-bottom: 1px solid var(--rule);
+      padding: 0 5vw;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 68px;
+    }
+    .nav-logo { display: flex; align-items: center; gap: 10px; }
+    .nav-logo .logo-mark {
+      width: 36px; height: 36px;
+      background: var(--ink);
+      border-radius: 4px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .nav-logo .logo-mark svg { width: 20px; height: 20px; fill: var(--gold); }
+    .nav-logo span {
+      font-family: var(--serif); font-size: 1.1rem; font-weight: 700;
+      letter-spacing: .02em; color: var(--ink);
+    }
+    .nav-links { display: flex; align-items: center; gap: 6px; }
+    .nav-links a {
+      font-size: .78rem; font-weight: 600; letter-spacing: .09em;
+      text-transform: uppercase; color: var(--mid);
+      padding: 6px 12px; border-radius: var(--radius);
+      transition: color .2s, background .2s;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--ink); background: var(--paper); }
+    .nav-links .dropdown { position: relative; }
+    .nav-links .dropdown > a::after { content: ' ▾'; font-size: .65rem; opacity: .6; }
+    .dropdown-menu {
+      display: none;
+      position: absolute; top: calc(100% + 8px); left: 0;
+      background: var(--white); border: 1px solid var(--rule);
+      border-radius: var(--radius); box-shadow: var(--shadow);
+      min-width: 220px; overflow: hidden; z-index: 200;
+    }
+    .dropdown-menu a {
+      display: block; padding: 10px 18px; font-size: .78rem;
+      color: var(--mid); border-bottom: 1px solid var(--rule);
+      text-transform: none; letter-spacing: .02em; font-weight: 500;
+    }
+    .dropdown-menu a:last-child { border-bottom: none; }
+    .dropdown-menu a:hover { color: var(--teal); background: var(--teal-lt); }
+    .dropdown:hover .dropdown-menu { display: block; }
+    .nav-cta { background: var(--ink) !important; color: var(--white) !important; border-radius: var(--radius) !important; }
+    .nav-cta:hover { background: var(--teal) !important; color: var(--white) !important; }
+
+    /* ── PAGE HERO ── */
+    .page-hero {
+      background: var(--ink);
+      padding: 80px 5vw 70px;
+      position: relative;
+      overflow: hidden;
+    }
+    .page-hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(201,168,76,.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(201,168,76,.08) 1px, transparent 1px);
+      background-size: 48px 48px;
+      pointer-events: none;
+    }
+    .page-hero::after {
+      content: '';
+      position: absolute; bottom: 0; left: 5vw;
+      width: 72px; height: 3px;
+      background: var(--gold);
+    }
+    .page-hero-inner { position: relative; max-width: 680px; }
+    .page-eyebrow {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-size: .72rem; font-weight: 600; letter-spacing: .14em;
+      text-transform: uppercase; color: var(--gold); margin-bottom: 18px;
+    }
+    .page-eyebrow::before {
+      content: ''; display: block;
+      width: 28px; height: 1px; background: var(--gold);
+    }
+    .page-hero h1 {
+      font-family: var(--serif);
+      font-size: clamp(2.2rem, 4vw, 3.2rem);
+      font-weight: 700; color: var(--white); line-height: 1.15;
+      margin-bottom: 18px;
+    }
+    .page-hero h1 em { font-style: italic; color: var(--gold-lt); }
+    .page-hero p {
+      font-size: 1rem; color: rgba(255,255,255,.65);
+      max-width: 540px; line-height: 1.75;
+    }
+
+    /* ── SECTIONS ── */
+    .section { padding: 72px 5vw; }
+    .section-label {
+      font-size: .72rem; font-weight: 700; letter-spacing: .14em;
+      text-transform: uppercase; color: var(--gold);
+      display: flex; align-items: center; gap: 10px;
+      margin-bottom: 16px;
+    }
+    .section-label::before {
+      content: ''; display: block;
+      width: 28px; height: 1px; background: var(--gold);
+    }
+
+    /* ── STORY ── */
+    .story {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 72px;
+      align-items: center;
+      border-bottom: 1px solid var(--rule);
+      padding-bottom: 72px;
+    }
+    .story h2 {
+      font-family: var(--serif);
+      font-size: clamp(1.8rem, 3vw, 2.4rem);
+      font-weight: 700; line-height: 1.2; margin-bottom: 20px;
+    }
+    .story h2 span { color: var(--teal); }
+    .story p {
+      color: var(--mid); line-height: 1.85;
+      font-size: .95rem; margin-bottom: 16px;
+    }
+    .story p:last-child { margin-bottom: 0; }
+    .story-visual {
+      background: var(--ink);
+      border-radius: 8px;
+      padding: 48px 36px;
+      position: relative;
+      overflow: hidden;
+    }
+    .story-visual::before {
+      content: '';
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(201,168,76,.07) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(201,168,76,.07) 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+    .story-visual-inner { position: relative; }
+    .story-quote {
+      font-family: var(--serif);
+      font-size: 1.35rem;
+      font-style: italic;
+      color: var(--white);
+      line-height: 1.55;
+      margin-bottom: 24px;
+    }
+    .story-quote::before {
+      content: '"';
+      font-size: 4rem;
+      color: var(--gold);
+      line-height: .5;
+      display: block;
+      margin-bottom: 16px;
+    }
+    .story-attr {
+      font-size: .78rem;
+      font-weight: 600;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    /* ── VALUES ── */
+    .values { border-bottom: 1px solid var(--rule); padding-bottom: 72px; }
+    .values h2 {
+      font-family: var(--serif);
+      font-size: clamp(1.6rem, 2.5vw, 2rem);
+      font-weight: 700; margin-bottom: 40px;
+    }
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .value-card {
+      background: var(--paper);
+      border-radius: var(--radius);
+      padding: 32px 28px;
+      border-top: 3px solid var(--gold);
+      transition: box-shadow .2s, transform .2s;
+    }
+    .value-card:hover { box-shadow: var(--shadow); transform: translateY(-3px); }
+    .value-num {
+      font-family: var(--serif);
+      font-size: 2.8rem;
+      font-weight: 700;
+      color: var(--rule);
+      line-height: 1;
+      margin-bottom: 12px;
+    }
+    .value-card h3 {
+      font-family: var(--serif);
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    .value-card p {
+      font-size: .83rem;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    /* ── TEAM ── */
+    .team h2 {
+      font-family: var(--serif);
+      font-size: clamp(1.6rem, 2.5vw, 2rem);
+      font-weight: 700; margin-bottom: 40px;
+    }
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .team-card {
+      border: 1px solid var(--rule);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: box-shadow .2s, transform .2s;
+    }
+    .team-card:hover { box-shadow: var(--shadow); transform: translateY(-3px); }
+    .team-card-top {
+      height: 120px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .team-card:nth-child(1) .team-card-top { background: linear-gradient(135deg, var(--ink), var(--teal)); }
+    .team-card:nth-child(2) .team-card-top { background: linear-gradient(135deg, #1c3a5e, var(--ink)); }
+    .team-card:nth-child(3) .team-card-top { background: linear-gradient(135deg, var(--teal), #143d30); }
+    .team-card:nth-child(4) .team-card-top { background: linear-gradient(135deg, #2a1f4e, var(--ink)); }
+    .team-card:nth-child(5) .team-card-top { background: linear-gradient(135deg, var(--ink), #3a1a1a); }
+    .team-card:nth-child(6) .team-card-top { background: linear-gradient(135deg, #1a3a2a, var(--teal)); }
+    .avatar {
+      width: 64px; height: 64px;
+      border-radius: 50%;
+      background: var(--gold);
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--serif);
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--ink);
+      border: 3px solid rgba(255,255,255,.2);
+    }
+    .team-card-body { padding: 20px; }
+    .team-card-body h3 {
+      font-family: var(--serif);
+      font-size: .95rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .team-card-body .role {
+      font-size: .75rem;
+      font-weight: 600;
+      letter-spacing: .07em;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 10px;
+    }
+    .team-card-body p {
+      font-size: .78rem;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    /* ── CTA BAND ── */
+    .cta-band {
+      background: var(--teal);
+      padding: 64px 5vw;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 40px; flex-wrap: wrap;
+    }
+    .cta-band h2 {
+      font-family: var(--serif);
+      font-size: clamp(1.5rem, 2.5vw, 2rem);
+      font-weight: 700; color: var(--white);
+    }
+    .cta-band h2 em { font-style: italic; color: var(--gold-lt); }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 13px 28px;
+      font-family: var(--sans); font-size: .82rem; font-weight: 600;
+      letter-spacing: .06em; text-transform: uppercase;
+      border-radius: var(--radius); cursor: pointer; border: none;
+      transition: all .22s;
+    }
+    .btn-gold { background: var(--gold); color: var(--ink); }
+    .btn-gold:hover { background: var(--gold-lt); transform: translateY(-1px); }
+    .btn-white { background: var(--white); color: var(--teal); }
+    .btn-white:hover { background: var(--paper); transform: translateY(-1px); }
+
+    /* ── FOOTER ── */
+    footer { background: var(--ink); padding: 48px 5vw 28px; }
+    .footer-top {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      gap: 40px; padding-bottom: 36px;
+      border-bottom: 1px solid rgba(255,255,255,.08);
+      margin-bottom: 24px;
+    }
+    .footer-brand .logo-mark {
+      width: 36px; height: 36px; background: var(--gold);
+      border-radius: 4px; display: flex; align-items: center; justify-content: center;
+      margin-bottom: 12px;
+    }
+    .footer-brand .logo-mark svg { width: 20px; height: 20px; fill: var(--ink); }
+    .footer-brand p { font-size: .8rem; color: rgba(255,255,255,.45); max-width: 240px; line-height: 1.65; }
+    .footer-nav h4 {
+      font-size: .7rem; font-weight: 700; letter-spacing: .12em;
+      text-transform: uppercase; color: var(--gold); margin-bottom: 14px;
+    }
+    .footer-nav ul li { margin-bottom: 8px; }
+    .footer-nav ul li a { font-size: .8rem; color: rgba(255,255,255,.5); transition: color .2s; }
+    .footer-nav ul li a:hover { color: var(--white); }
+    .footer-bottom {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: .72rem; color: rgba(255,255,255,.3);
+    }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .story { grid-template-columns: 1fr; gap: 40px; }
+      .values-grid, .team-grid { grid-template-columns: 1fr; }
+      .cta-band { flex-direction: column; text-align: center; }
+      .footer-top { flex-direction: column; }
+    }
+    @media (max-width: 1024px) {
+      .values-grid, .team-grid { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="index.html" class="nav-logo">
+    <div class="logo-mark">
+      <svg viewBox="0 0 24 24"><path d="M3 17l4-8 4 5 3-3 4 6H3z"/></svg>
+    </div>
+    <span>Finance Perspective</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html" class="active">About Us</a></li>
+    <li class="dropdown">
+      <a href="articles.html">Articles</a>
+      <div class="dropdown-menu">
+        <a href="articles.html">Article Hub</a>
+        <a href="articles.html">Smart Money Habits</a>
+        <a href="articles.html">Investing &amp; Building Wealth</a>
+        <a href="articles.html">Financial Education</a>
+        <a href="articles.html">Experienced Finance Stories</a>
+      </div>
+    </li>
+    <li><a href="get-involved.html">Get Involved</a></li>
+    <li><a href="join-our-team.html">Join Our Team</a></li>
+    <li><a href="contact.html" class="nav-cta">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- PAGE HERO -->
+<section class="page-hero">
+  <div class="page-hero-inner">
+    <div class="page-eyebrow">Our Story</div>
+    <h1>Built by Students,<br><em>For Everyone.</em></h1>
+    <p>Finance Perspective was founded on a simple belief — that financial literacy should be accessible to every young person, not just those who can afford it.</p>
+  </div>
+</section>
+
+<!-- STORY -->
+<section class="section">
+  <div class="story">
+    <div>
+      <div class="section-label">Who We Are</div>
+      <h2>A student-led mission to make finance <span>make sense.</span></h2>
+      <p>Finance Perspective is a nonprofit, student-run platform dedicated to breaking down the barriers of financial education. We believe that understanding money — how to earn it, save it, invest it, and grow it — is one of the most important skills a young person can develop.</p>
+      <p>Our team of student writers, editors, and contributors come from diverse backgrounds, but share a common goal: making financial knowledge clear, honest, and actionable for peers who need it most.</p>
+      <p>Every article published on our platform is written by a student volunteer who earns community service hours for their contribution — so reading our content directly supports the next generation of financially literate leaders.</p>
+    </div>
+    <div class="story-visual">
+      <div class="story-visual-inner">
+        <div class="story-quote">Financial literacy is not a luxury — it's a foundation for every decision you'll make as an adult.</div>
+        <div class="story-attr">— Finance Perspective, Founded 2024</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VALUES -->
+<section class="section" style="padding-top: 0;">
+  <div class="values">
+    <div class="section-label">What We Stand For</div>
+    <h2>Our Core Values</h2>
+    <div class="values-grid">
+      <div class="value-card">
+        <div class="value-num">01</div>
+        <h3>Accessibility</h3>
+        <p>Financial knowledge should be free and available to everyone. We publish all content openly, with no paywalls or subscriptions — ever.</p>
+      </div>
+      <div class="value-card">
+        <div class="value-num">02</div>
+        <h3>Student Voice</h3>
+        <p>Our content is written by young people, for young people. We prioritize perspectives that resonate with the financial realities students actually face.</p>
+      </div>
+      <div class="value-card">
+        <div class="value-num">03</div>
+        <h3>Accuracy</h3>
+        <p>Every article goes through an editorial review process to ensure the information we share is trustworthy, balanced, and well-researched.</p>
+      </div>
+      <div class="value-card">
+        <div class="value-num">04</div>
+        <h3>Community Impact</h3>
+        <p>Writers earn community service hours for contributing, turning personal learning into a tangible gift to their community.</p>
+      </div>
+      <div class="value-card">
+        <div class="value-num">05</div>
+        <h3>Clarity</h3>
+        <p>We translate jargon-heavy financial concepts into plain, direct language that anyone can understand and apply immediately.</p>
+      </div>
+      <div class="value-card">
+        <div class="value-num">06</div>
+        <h3>Empowerment</h3>
+        <p>Our goal isn't just to inform — it's to give readers the confidence to take real action toward a stronger financial future.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section class="section" style="padding-top: 0;">
+  <div class="team">
+    <div class="section-label">The People Behind It</div>
+    <h2>Meet the Team</h2>
+    <div class="team-grid">
+      <div class="team-card">
+        <div class="team-card-top">
+          <div class="avatar">FP</div>
+        </div>
+        <div class="team-card-body">
+          <h3>Founder &amp; Editor-in-Chief</h3>
+          <div class="role">Leadership</div>
+          <p>Oversees the platform's vision, editorial direction, and overall strategy for Finance Perspective.</p>
+        </div>
+      </div>
+      <div class="team-card">
+        <div class="team-card-top">
+          <div class="avatar">ED</div>
+        </div>
+        <div class="team-card-body">
+          <h3>Managing Editor</h3>
+          <div class="role">Editorial</div>
+          <p>Reviews and edits all submitted articles to ensure quality, accuracy, and clarity before publishing.</p>
+        </div>
+      </div>
+      <div class="team-card">
+        <div class="team-card-top">
+          <div class="avatar">WR</div>
+        </div>
+        <div class="team-card-body">
+          <h3>Lead Writer</h3>
+          <div class="role">Content</div>
+          <p>Produces original long-form content covering investing, budgeting, and personal finance topics.</p>
+        </div>
+      </div>
+      <div class="team-card">
+        <div class="team-card-top">
+          <div class="avatar">DS</div>
+        </div>
+        <div class="team-card-body">
+          <h3>Web Designer</h3>
+          <div class="role">Design &amp; Tech</div>
+          <p>Builds and maintains the Finance Perspective website and ensures a great reader experience.</p>
+        </div>
+      </div>
+      <div class="team-card">
+        <div class="team-card-top">
+          <div class="avatar">OT</div>
+        </div>
+        <div class="team-card-body">
+          <h3>Outreach Coordinator</h3>
+          <div class="role">Community</div>
+          <p>Grows our volunteer writer community and connects students with the platform's mission.</p>
+        </div>
+      </div>
+      <div class="team-card">
+        <div class="team-card-top">
+          <div class="avatar">+</div>
+        </div>
+        <div class="team-card-body">
+          <h3>You?</h3>
+          <div class="role">Open Role</div>
+          <p>We're always looking for passionate students to join the team. See our open roles and apply today.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BAND -->
+<div class="cta-band">
+  <h2>Ready to be part of the <em>next chapter?</em></h2>
+  <div style="display:flex; gap:14px; flex-wrap:wrap;">
+    <a href="join-our-team.html" class="btn btn-gold">Join Our Team</a>
+    <a href="contact.html" class="btn btn-white">Contact Us</a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="logo-mark">
+        <svg viewBox="0 0 24 24"><path d="M3 17l4-8 4 5 3-3 4 6H3z"/></svg>
+      </div>
+      <p>A student-led platform dedicated to financial literacy and empowering the next generation.</p>
+    </div>
+    <div class="footer-nav">
+      <h4>Navigate</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="articles.html">Articles</a></li>
+        <li><a href="get-involved.html">Get Involved</a></li>
+      </ul>
+    </div>
+    <div class="footer-nav">
+      <h4>Articles</h4>
+      <ul>
+        <li><a href="articles.html">Article Hub</a></li>
+        <li><a href="articles.html">Smart Money Habits</a></li>
+        <li><a href="articles.html">Investing &amp; Wealth</a></li>
+        <li><a href="articles.html">Financial Education</a></li>
+        <li><a href="articles.html">Finance Stories</a></li>
+      </ul>
+    </div>
+    <div class="footer-nav">
+      <h4>Connect</h4>
+      <ul>
+        <li><a href="join-our-team.html">Join Our Team</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Finance Perspective. All rights reserved.</span>
+    <span>Student-Led · Nonprofit · Financial Literacy</span>
+  </div>
+</footer>
+
+</body>
+</html>

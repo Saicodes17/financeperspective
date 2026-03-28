@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact — Finance Perspective</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink:    #0d1117;
+      --mid:    #3d4451;
+      --muted:  #7a8394;
+      --rule:   #e2e6ed;
+      --paper:  #f7f8fa;
+      --white:  #ffffff;
+      --gold:   #c9a84c;
+      --gold-lt:#e8d18a;
+      --teal:   #1a6b5a;
+      --teal-lt:#eaf3f0;
+      --serif:  'Playfair Display', Georgia, serif;
+      --sans:   'DM Sans', system-ui, sans-serif;
+      --radius: 6px;
+      --shadow: 0 2px 20px rgba(0,0,0,.07);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--sans); color: var(--ink); background: var(--white); line-height: 1.6; }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+
+    /* NAV */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: var(--white);
+      border-bottom: 1px solid var(--rule);
+      padding: 0 5vw;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 68px;
+    }
+    .nav-logo { display: flex; align-items: center; gap: 10px; }
+    .nav-logo .logo-mark {
+      width: 36px; height: 36px; background: var(--ink);
+      border-radius: 4px; display: flex; align-items: center; justify-content: center;
+    }
+    .nav-logo .logo-mark svg { width: 20px; height: 20px; fill: var(--gold); }
+    .nav-logo span { font-family: var(--serif); font-size: 1.1rem; font-weight: 700; letter-spacing: .02em; color: var(--ink); }
+    .nav-links { display: flex; align-items: center; gap: 6px; }
+    .nav-links a {
+      font-size: .78rem; font-weight: 600; letter-spacing: .09em;
+      text-transform: uppercase; color: var(--mid);
+      padding: 6px 12px; border-radius: var(--radius);
+      transition: color .2s, background .2s;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--ink); background: var(--paper); }
+    .nav-links .dropdown { position: relative; }
+    .nav-links .dropdown > a::after { content: ' ▾'; font-size: .65rem; opacity: .6; }
+    .dropdown-menu {
+      display: none; position: absolute; top: calc(100% + 8px); left: 0;
+      background: var(--white); border: 1px solid var(--rule);
+      border-radius: var(--radius); box-shadow: var(--shadow);
+      min-width: 220px; overflow: hidden; z-index: 200;
+    }
+    .dropdown-menu a {
+      display: block; padding: 10px 18px; font-size: .78rem;
+      color: var(--mid); border-bottom: 1px solid var(--rule);
+      text-transform: none; letter-spacing: .02em; font-weight: 500;
+    }
+    .dropdown-menu a:last-child { border-bottom: none; }
+    .dropdown-menu a:hover { color: var(--teal); background: var(--teal-lt); }
+    .dropdown:hover .dropdown-menu { display: block; }
+    .nav-cta { background: var(--ink) !important; color: var(--white) !important; border-radius: var(--radius) !important; }
+    .nav-cta:hover { background: var(--teal) !important; color: var(--white) !important; }
+
+    /* PAGE HERO */
+    .page-hero {
+      background: var(--ink); padding: 80px 5vw 70px;
+      position: relative; overflow: hidden;
+    }
+    .page-hero::before {
+      content: ''; position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(201,168,76,.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(201,168,76,.08) 1px, transparent 1px);
+      background-size: 48px 48px; pointer-events: none;
+    }
+    .page-hero::after {
+      content: ''; position: absolute; bottom: 0; left: 5vw;
+      width: 72px; height: 3px; background: var(--gold);
+    }
+    .page-hero-inner { position: relative; max-width: 680px; }
+    .page-eyebrow {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-size: .72rem; font-weight: 600; letter-spacing: .14em;
+      text-transform: uppercase; color: var(--gold); margin-bottom: 18px;
+    }
+    .page-eyebrow::before { content: ''; display: block; width: 28px; height: 1px; background: var(--gold); }
+    .page-hero h1 {
+      font-family: var(--serif); font-size: clamp(2.2rem, 4vw, 3.2rem);
+      font-weight: 700; color: var(--white); line-height: 1.15; margin-bottom: 18px;
+    }
+    .page-hero h1 em { font-style: italic; color: var(--gold-lt); }
+    .page-hero p { font-size: 1rem; color: rgba(255,255,255,.65); max-width: 540px; line-height: 1.75; }
+
+    /* CONTACT LAYOUT */
+    .contact-section {
+      padding: 72px 5vw;
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 72px;
+      align-items: start;
+    }
+
+    /* LEFT SIDE INFO */
+    .contact-info h2 {
+      font-family: var(--serif); font-size: 1.7rem;
+      font-weight: 700; margin-bottom: 16px;
+    }
+    .contact-info p {
+      color: var(--mid); line-height: 1.8;
+      font-size: .95rem; margin-bottom: 36px;
+    }
+    .contact-item {
+      display: flex; gap: 16px; align-items: flex-start;
+      margin-bottom: 24px;
+    }
+    .contact-item .ci-icon {
+      width: 42px; height: 42px; flex-shrink: 0;
+      background: var(--ink); border-radius: var(--radius);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .contact-item .ci-icon svg { width: 20px; height: 20px; fill: var(--gold); }
+    .contact-item h4 {
+      font-family: var(--serif); font-size: .9rem;
+      font-weight: 600; margin-bottom: 3px;
+    }
+    .contact-item p {
+      font-size: .82rem; color: var(--muted);
+      line-height: 1.5; margin: 0;
+    }
+    .contact-item a { color: var(--teal); font-weight: 500; }
+    .contact-item a:hover { text-decoration: underline; }
+
+    /* FORM */
+    .contact-form-wrap {
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      border-radius: 8px;
+      padding: 40px;
+    }
+    .contact-form-wrap h3 {
+      font-family: var(--serif); font-size: 1.3rem;
+      font-weight: 700; margin-bottom: 6px;
+    }
+    .contact-form-wrap .form-sub {
+      font-size: .83rem; color: var(--muted);
+      margin-bottom: 28px; line-height: 1.6;
+    }
+    .form-row {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+      margin-bottom: 16px;
+    }
+    .form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+    .form-group label {
+      font-size: .75rem; font-weight: 600;
+      letter-spacing: .07em; text-transform: uppercase; color: var(--mid);
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      font-family: var(--sans); font-size: .88rem;
+      color: var(--ink); background: var(--white);
+      border: 1px solid var(--rule); border-radius: var(--radius);
+      padding: 11px 14px; outline: none;
+      transition: border-color .2s, box-shadow .2s;
+      width: 100%;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--teal);
+      box-shadow: 0 0 0 3px rgba(26,107,90,.1);
+    }
+    .form-group textarea { resize: vertical; min-height: 130px; }
+    .form-group select { appearance: none; cursor: pointer; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 13px 28px; font-family: var(--sans);
+      font-size: .82rem; font-weight: 600; letter-spacing: .06em;
+      text-transform: uppercase; border-radius: var(--radius);
+      cursor: pointer; border: none; transition: all .22s; width: 100%;
+      justify-content: center;
+    }
+    .btn-gold { background: var(--gold); color: var(--ink); }
+    .btn-gold:hover { background: var(--gold-lt); transform: translateY(-1px); }
+
+    /* SUCCESS STATE */
+    .success-msg {
+      display: none;
+      background: var(--teal-lt);
+      border: 1px solid var(--teal);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      font-size: .88rem;
+      color: var(--teal);
+      font-weight: 500;
+      margin-top: 16px;
+      text-align: center;
+    }
+
+    /* FAQ */
+    .faq-section {
+      padding: 0 5vw 72px;
+    }
+    .faq-section h2 {
+      font-family: var(--serif); font-size: 1.7rem;
+      font-weight: 700; margin-bottom: 32px;
+    }
+    .faq-item {
+      border-bottom: 1px solid var(--rule);
+      padding: 20px 0;
+      cursor: pointer;
+    }
+    .faq-item:first-of-type { border-top: 1px solid var(--rule); }
+    .faq-q {
+      display: flex; justify-content: space-between; align-items: center;
+      font-family: var(--serif); font-size: 1rem; font-weight: 600;
+      gap: 16px;
+    }
+    .faq-q .arrow {
+      font-size: .75rem; color: var(--gold);
+      transition: transform .2s; flex-shrink: 0;
+    }
+    .faq-a {
+      font-size: .88rem; color: var(--mid);
+      line-height: 1.8; max-height: 0;
+      overflow: hidden; transition: max-height .3s ease, padding .3s ease;
+    }
+    .faq-item.open .faq-a { max-height: 200px; padding-top: 12px; }
+    .faq-item.open .arrow { transform: rotate(180deg); }
+
+    /* FOOTER */
+    footer { background: var(--ink); padding: 48px 5vw 28px; }
+    .footer-top {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      gap: 40px; padding-bottom: 36px;
+      border-bottom: 1px solid rgba(255,255,255,.08); margin-bottom: 24px;
+    }
+    .footer-brand .logo-mark {
+      width: 36px; height: 36px; background: var(--gold);
+      border-radius: 4px; display: flex; align-items: center; justify-content: center; margin-bottom: 12px;
+    }
+    .footer-brand .logo-mark svg { width: 20px; height: 20px; fill: var(--ink); }
+    .footer-brand p { font-size: .8rem; color: rgba(255,255,255,.45); max-width: 240px; line-height: 1.65; }
+    .footer-nav h4 { font-size: .7rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); margin-bottom: 14px; }
+    .footer-nav ul li { margin-bottom: 8px; }
+    .footer-nav ul li a { font-size: .8rem; color: rgba(255,255,255,.5); transition: color .2s; }
+    .footer-nav ul li a:hover { color: var(--white); }
+    .footer-bottom { display: flex; justify-content: space-between; align-items: center; font-size: .72rem; color: rgba(255,255,255,.3); }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .contact-section { grid-template-columns: 1fr; gap: 40px; }
+      .form-row { grid-template-columns: 1fr; }
+      .footer-top { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="index.html" class="nav-logo">
+    <div class="logo-mark">
+      <svg viewBox="0 0 24 24"><path d="M3 17l4-8 4 5 3-3 4 6H3z"/></svg>
+    </div>
+    <span>Finance Perspective</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About Us</a></li>
+    <li class="dropdown">
+      <a href="articles.html">Articles</a>
+      <div class="dropdown-menu">
+        <a href="articles.html">Article Hub</a>
+        <a href="articles.html">Smart Money Habits</a>
+        <a href="articles.html">Investing &amp; Building Wealth</a>
+        <a href="articles.html">Financial Education</a>
+        <a href="articles.html">Experienced Finance Stories</a>
+      </div>
+    </li>
+    <li><a href="get-involved.html">Get Involved</a></li>
+    <li><a href="join-our-team.html">Join Our Team</a></li>
+    <li><a href="contact.html" class="nav-cta active">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- PAGE HERO -->
+<section class="page-hero">
+  <div class="page-hero-inner">
+    <div class="page-eyebrow">Reach Out</div>
+    <h1>We'd Love to <em>Hear From You.</em></h1>
+    <p>Whether you have a question, an article pitch, or just want to say hello — our team is happy to connect.</p>
+  </div>
+</section>
+
+<!-- CONTACT SECTION -->
+<section class="contact-section">
+
+  <!-- LEFT -->
+  <div class="contact-info">
+    <h2>Get In Touch</h2>
+    <p>Have something on your mind? Fill out the form and we'll get back to you as soon as we can. You can also reach us directly by email.</p>
+
+    <div class="contact-item">
+      <div class="ci-icon">
+        <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
+      </div>
+      <div>
+        <h4>Email Us</h4>
+        <p><a href="mailto:financeperspective.contact@gmail.com">financeperspective.contact@gmail.com</a></p>
+      </div>
+    </div>
+
+    <div class="contact-item">
+      <div class="ci-icon">
+        <svg viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>
+      </div>
+      <div>
+        <h4>Submit an Article</h4>
+        <p>Want to write for us? Use the form and select "Article Submission" as your topic.</p>
+      </div>
+    </div>
+
+    <div class="contact-item">
+      <div class="ci-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 2a5 5 0 1 1 0 10A5 5 0 0 1 12 2zm0 12c5.33 0 8 2.67 8 4v2H4v-2c0-1.33 2.67-4 8-4z"/></svg>
+      </div>
+      <div>
+        <h4>Join the Team</h4>
+        <p>Interested in an editorial or design role? <a href="join-our-team.html">See open positions →</a></p>
+      </div>
+    </div>
+
+    <div class="contact-item">
+      <div class="ci-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+      </div>
+      <div>
+        <h4>Based In</h4>
+        <p>United States · Student-run &amp; fully remote</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT: FORM -->
+  <div class="contact-form-wrap">
+    <h3>Send Us a Message</h3>
+    <p class="form-sub">We typically respond within 1–3 business days.</p>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label>First Name</label>
+        <input type="text" id="firstName" placeholder="John" />
+      </div>
+      <div class="form-group">
+        <label>Last Name</label>
+        <input type="text" id="lastName" placeholder="Doe" />
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Email Address</label>
+      <input type="email" id="email" placeholder="you@example.com" />
+    </div>
+
+    <div class="form-group">
+      <label>Topic</label>
+      <select id="topic">
+        <option value="" disabled selected>Select a topic...</option>
+        <option>General Question</option>
+        <option>Article Submission</option>
+        <option>Join the Team</option>
+        <option>Partnership / Collaboration</option>
+        <option>Feedback</option>
+        <option>Other</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>Message</label>
+      <textarea id="message" placeholder="Tell us what's on your mind..."></textarea>
+    </div>
+
+    <button class="btn btn-gold" onclick="handleSubmit()">Send Message</button>
+    <div class="success-msg" id="successMsg">✓ Message sent! We'll get back to you within 1–3 business days.</div>
+  </div>
+
+</section>
+
+<!-- FAQ -->
+<section class="faq-section">
+  <h2>Frequently Asked Questions</h2>
+
+  <div class="faq-item" onclick="toggleFaq(this)">
+    <div class="faq-q">How do I submit an article? <span class="arrow">▾</span></div>
+    <div class="faq-a">Fill out the contact form above and select "Article Submission" as your topic. Include a brief description of what you'd like to write about and we'll be in touch with next steps.</div>
+  </div>
+
+  <div class="faq-item" onclick="toggleFaq(this)">
+    <div class="faq-q">Do I earn community service hours for writing? <span class="arrow">▾</span></div>
+    <div class="faq-a">Yes! Student writers who contribute published articles are eligible to receive community service hours. Details are shared during the onboarding process after your article is accepted.</div>
+  </div>
+
+  <div class="faq-item" onclick="toggleFaq(this)">
+    <div class="faq-q">Is Finance Perspective free to read? <span class="arrow">▾</span></div>
+    <div class="faq-a">Absolutely. All content on Finance Perspective is completely free to read — no subscriptions, no paywalls, ever. Our mission is to make financial literacy accessible to everyone.</div>
+  </div>
+
+  <div class="faq-item" onclick="toggleFaq(this)">
+    <div class="faq-q">How long does it take to hear back? <span class="arrow">▾</span></div>
+    <div class="faq-a">We aim to respond to all messages within 1–3 business days. For article submissions, the review process may take a bit longer depending on our current volume.</div>
+  </div>
+
+  <div class="faq-item" onclick="toggleFaq(this)">
+    <div class="faq-q">Can I partner or collaborate with Finance Perspective? <span class="arrow">▾</span></div>
+    <div class="faq-a">We're always open to meaningful collaborations that align with our mission of financial literacy. Reach out via the contact form with "Partnership / Collaboration" selected and tell us about your idea.</div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="logo-mark">
+        <svg viewBox="0 0 24 24"><path d="M3 17l4-8 4 5 3-3 4 6H3z"/></svg>
+      </div>
+      <p>A student-led platform dedicated to financial literacy and empowering the next generation.</p>
+    </div>
+    <div class="footer-nav">
+      <h4>Navigate</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="articles.html">Articles</a></li>
+        <li><a href="get-involved.html">Get Involved</a></li>
+      </ul>
+    </div>
+    <div class="footer-nav">
+      <h4>Articles</h4>
+      <ul>
+        <li><a href="articles.html">Article Hub</a></li>
+        <li><a href="articles.html">Smart Money Habits</a></li>
+        <li><a href="articles.html">Investing &amp; Wealth</a></li>
+        <li><a href="articles.html">Financial Education</a></li>
+        <li><a href="articles.html">Finance Stories</a></li>
+      </ul>
+    </div>
+    <div class="footer-nav">
+      <h4>Connect</h4>
+      <ul>
+        <li><a href="join-our-team.html">Join Our Team</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Finance Perspective. All rights reserved.</span>
+    <span>Student-Led · Nonprofit · Financial Literacy</span>
+  </div>
+</footer>
+
+<script>
+    async function handleSubmit() {
+      const first = document.getElementById('firstName').value.trim();
+      const last = document.getElementById('lastName').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const topic = document.getElementById('topic').value;
+      const message = document.getElementById('message').value.trim();
+  
+      if (!first || !email || !message) {
+        alert('Please fill out your name, email, and message before sending.');
+        return;
+      }
+  
+      const btn = document.querySelector('.btn-gold');
+      btn.textContent = 'Sending...';
+      btn.disabled = true;
+  
+      const response = await fetch('https://formspree.io/f/mreoeqog', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ first, last, email, topic, message })
+      });
+  
+      if (response.ok) {
+        document.getElementById('successMsg').style.display = 'block';
+        document.getElementById('firstName').value = '';
+        document.getElementById('lastName').value = '';
+        document.getElementById('email').value = '';
+        document.getElementById('topic').value = '';
+        document.getElementById('message').value = '';
+        btn.textContent = 'Sent!';
+      } else {
+        alert('Something went wrong. Please try again or email us directly.');
+        btn.textContent = 'Send Message';
+        btn.disabled = false;
+      }
+    }
+  
+    function toggleFaq(el) {
+      el.classList.toggle('open');
+    }
+  </script>
+
+</body>
+</html>

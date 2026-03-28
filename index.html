@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Finance Perspective</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    /* ── TOKENS ── */
+    :root {
+      --ink:    #0d1117;
+      --mid:    #3d4451;
+      --muted:  #7a8394;
+      --rule:   #e2e6ed;
+      --paper:  #f7f8fa;
+      --white:  #ffffff;
+      --gold:   #c9a84c;
+      --gold-lt:#e8d18a;
+      --teal:   #1a6b5a;
+      --teal-lt:#eaf3f0;
+      --serif:  'Playfair Display', Georgia, serif;
+      --sans:   'DM Sans', system-ui, sans-serif;
+      --radius: 6px;
+      --shadow: 0 2px 20px rgba(0,0,0,.07);
+    }
+
+    /* ── RESET ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--sans);
+      color: var(--ink);
+      background: var(--white);
+      line-height: 1.6;
+    }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+    img { display: block; max-width: 100%; }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: var(--white);
+      border-bottom: 1px solid var(--rule);
+      padding: 0 5vw;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 68px;
+    }
+    .nav-logo {
+      display: flex; align-items: center; gap: 10px;
+    }
+    .nav-logo .logo-mark {
+      width: 36px; height: 36px;
+      background: var(--ink);
+      border-radius: 4px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .nav-logo .logo-mark svg { width: 20px; height: 20px; fill: var(--gold); }
+    .nav-logo span {
+      font-family: var(--serif);
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: .02em;
+      color: var(--ink);
+    }
+    .nav-links {
+      display: flex; align-items: center; gap: 6px;
+    }
+    .nav-links a {
+      font-size: .78rem;
+      font-weight: 600;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+      color: var(--mid);
+      padding: 6px 12px;
+      border-radius: var(--radius);
+      transition: color .2s, background .2s;
+    }
+    .nav-links a:hover { color: var(--ink); background: var(--paper); }
+    .nav-links .dropdown { position: relative; }
+    .nav-links .dropdown > a::after {
+      content: ' ▾';
+      font-size: .65rem;
+      opacity: .6;
+    }
+    .dropdown-menu {
+      display: none;
+      position: absolute; top: calc(100% + 8px); left: 0;
+      background: var(--white);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      min-width: 220px;
+      overflow: hidden;
+      z-index: 200;
+    }
+    .dropdown-menu a {
+      display: block;
+      padding: 10px 18px;
+      font-size: .78rem;
+      color: var(--mid);
+      border-bottom: 1px solid var(--rule);
+      text-transform: none;
+      letter-spacing: .02em;
+      font-weight: 500;
+    }
+    .dropdown-menu a:last-child { border-bottom: none; }
+    .dropdown-menu a:hover { color: var(--teal); background: var(--teal-lt); }
+    .dropdown:hover .dropdown-menu { display: block; }
+    .nav-cta {
+      background: var(--ink) !important;
+      color: var(--white) !important;
+      border-radius: var(--radius) !important;
+    }
+    .nav-cta:hover { background: var(--teal) !important; color: var(--white) !important; }
+
+    /* ── HERO ── */
+    .hero {
+      background: var(--ink);
+      padding: 100px 5vw 90px;
+      position: relative;
+      overflow: hidden;
+    }
+    /* subtle grid texture */
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(201,168,76,.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(201,168,76,.08) 1px, transparent 1px);
+      background-size: 48px 48px;
+      pointer-events: none;
+    }
+    /* gold accent bar */
+    .hero::after {
+      content: '';
+      position: absolute; bottom: 0; left: 5vw;
+      width: 72px; height: 3px;
+      background: var(--gold);
+    }
+    .hero-inner {
+      position: relative;
+      max-width: 780px;
+    }
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-size: .72rem;
+      font-weight: 600;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 22px;
+    }
+    .hero-eyebrow::before {
+      content: '';
+      display: block;
+      width: 28px; height: 1px;
+      background: var(--gold);
+    }
+    .hero h1 {
+      font-family: var(--serif);
+      font-size: clamp(2.6rem, 5vw, 4rem);
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.15;
+      margin-bottom: 24px;
+    }
+    .hero h1 em {
+      font-style: italic;
+      color: var(--gold-lt);
+    }
+    .hero p {
+      font-size: 1.05rem;
+      color: rgba(255,255,255,.72);
+      max-width: 580px;
+      line-height: 1.75;
+      margin-bottom: 38px;
+    }
+    .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 13px 28px;
+      font-family: var(--sans);
+      font-size: .82rem;
+      font-weight: 600;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      border-radius: var(--radius);
+      cursor: pointer;
+      border: none;
+      transition: all .22s;
+    }
+    .btn-gold {
+      background: var(--gold);
+      color: var(--ink);
+    }
+    .btn-gold:hover { background: var(--gold-lt); transform: translateY(-1px); }
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      border: 1px solid rgba(255,255,255,.3);
+    }
+    .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+    /* ── TICKER STRIP ── */
+    .ticker-strip {
+      background: var(--teal);
+      padding: 12px 0;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+    .ticker-inner {
+      display: inline-flex; gap: 0;
+      animation: ticker 28s linear infinite;
+    }
+    @keyframes ticker {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+    .ticker-item {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 0 32px;
+      font-size: .74rem;
+      font-weight: 600;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.85);
+    }
+    .ticker-item span.dot {
+      width: 4px; height: 4px;
+      background: var(--gold);
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    /* ── MISSION BAND ── */
+    .mission {
+      padding: 72px 5vw;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+      border-bottom: 1px solid var(--rule);
+    }
+    .mission-text h2 {
+      font-family: var(--serif);
+      font-size: clamp(1.8rem, 3vw, 2.4rem);
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 18px;
+    }
+    .mission-text h2 span { color: var(--teal); }
+    .mission-text p {
+      color: var(--mid);
+      line-height: 1.8;
+      font-size: .95rem;
+      margin-bottom: 26px;
+    }
+    .mission-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+    .stat-card {
+      background: var(--paper);
+      border-radius: var(--radius);
+      padding: 24px;
+      border-top: 3px solid var(--gold);
+    }
+    .stat-card .num {
+      font-family: var(--serif);
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+    .stat-card .label {
+      font-size: .78rem;
+      font-weight: 500;
+      letter-spacing: .05em;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    /* ── ARTICLES SECTION ── */
+    .section {
+      padding: 72px 5vw;
+    }
+    .section-header {
+      display: flex; align-items: flex-end; justify-content: space-between;
+      margin-bottom: 40px;
+      border-bottom: 1px solid var(--rule);
+      padding-bottom: 18px;
+    }
+    .section-header h2 {
+      font-family: var(--serif);
+      font-size: 1.7rem;
+      font-weight: 700;
+    }
+    .section-header a {
+      font-size: .78rem;
+      font-weight: 600;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--teal);
+    }
+    .section-header a:hover { text-decoration: underline; }
+
+    /* categories row */
+    .categories {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+      margin-bottom: 52px;
+    }
+    .category-card {
+      background: var(--paper);
+      border-radius: var(--radius);
+      padding: 26px 22px;
+      border: 1px solid var(--rule);
+      transition: box-shadow .2s, transform .2s;
+      cursor: pointer;
+    }
+    .category-card:hover {
+      box-shadow: var(--shadow);
+      transform: translateY(-3px);
+    }
+    .cat-icon {
+      width: 40px; height: 40px;
+      background: var(--ink);
+      border-radius: var(--radius);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 14px;
+    }
+    .cat-icon svg { width: 20px; height: 20px; fill: var(--gold); }
+    .category-card h3 {
+      font-family: var(--serif);
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .category-card p {
+      font-size: .78rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    /* featured articles */
+    .articles-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 24px;
+    }
+    .article-card {
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--rule);
+      background: var(--white);
+      transition: box-shadow .2s, transform .2s;
+      cursor: pointer;
+    }
+    .article-card:hover { box-shadow: var(--shadow); transform: translateY(-3px); }
+    .article-card.featured .card-img {
+      height: 240px;
+      background: linear-gradient(135deg, var(--ink) 0%, var(--teal) 100%);
+      display: flex; align-items: flex-end;
+      padding: 24px;
+    }
+    .article-card .card-img {
+      height: 160px;
+      background: linear-gradient(135deg, var(--teal) 0%, #143d30 100%);
+      display: flex; align-items: flex-end;
+      padding: 16px;
+    }
+    .article-card:nth-child(3) .card-img {
+      background: linear-gradient(135deg, #1c3a5e 0%, #0d1117 100%);
+    }
+    .card-tag {
+      display: inline-block;
+      background: var(--gold);
+      color: var(--ink);
+      font-size: .66rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border-radius: 2px;
+    }
+    .card-body { padding: 20px; }
+    .article-card.featured .card-body { padding: 24px; }
+    .article-card h3 {
+      font-family: var(--serif);
+      font-size: 1rem;
+      font-weight: 600;
+      line-height: 1.4;
+      margin-bottom: 8px;
+    }
+    .article-card.featured h3 { font-size: 1.2rem; }
+    .article-card p {
+      font-size: .8rem;
+      color: var(--muted);
+      line-height: 1.65;
+      margin-bottom: 14px;
+    }
+    .card-meta {
+      font-size: .72rem;
+      color: var(--muted);
+      font-weight: 500;
+      display: flex; align-items: center; gap: 6px;
+    }
+    .card-meta::before {
+      content: '';
+      display: inline-block;
+      width: 12px; height: 1px;
+      background: var(--gold);
+    }
+
+    /* ── GET INVOLVED ── */
+    .involve {
+      background: var(--ink);
+      padding: 80px 5vw;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+    .involve h2 {
+      font-family: var(--serif);
+      font-size: clamp(1.8rem, 3vw, 2.4rem);
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.2;
+      margin-bottom: 18px;
+    }
+    .involve h2 em { font-style: italic; color: var(--gold-lt); }
+    .involve p {
+      color: rgba(255,255,255,.65);
+      line-height: 1.8;
+      font-size: .95rem;
+      margin-bottom: 30px;
+    }
+    .involve-cards {
+      display: flex; flex-direction: column; gap: 16px;
+    }
+    .involve-card {
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      display: flex; gap: 18px; align-items: flex-start;
+      transition: background .2s, border-color .2s;
+      cursor: pointer;
+    }
+    .involve-card:hover {
+      background: rgba(201,168,76,.1);
+      border-color: rgba(201,168,76,.35);
+    }
+    .involve-card .ic-icon {
+      width: 38px; height: 38px; flex-shrink: 0;
+      background: var(--gold);
+      border-radius: var(--radius);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .involve-card .ic-icon svg { width: 18px; height: 18px; fill: var(--ink); }
+    .involve-card h4 {
+      font-family: var(--serif);
+      font-size: .95rem;
+      font-weight: 600;
+      color: var(--white);
+      margin-bottom: 4px;
+    }
+    .involve-card p {
+      font-size: .78rem;
+      color: rgba(255,255,255,.5);
+      line-height: 1.55;
+      margin: 0;
+    }
+
+    /* ── CONTACT STRIP ── */
+    .contact-strip {
+      background: var(--teal-lt);
+      border-top: 3px solid var(--teal);
+      padding: 56px 5vw;
+      text-align: center;
+    }
+    .contact-strip h2 {
+      font-family: var(--serif);
+      font-size: 1.8rem;
+      margin-bottom: 10px;
+    }
+    .contact-strip p {
+      color: var(--mid);
+      margin-bottom: 24px;
+      font-size: .95rem;
+    }
+    .contact-strip a.email-link {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--teal);
+      border-bottom: 1px solid var(--teal);
+      padding-bottom: 2px;
+    }
+    .contact-strip a.email-link:hover { color: var(--ink); border-color: var(--ink); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--ink);
+      padding: 48px 5vw 28px;
+    }
+    .footer-top {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      gap: 40px;
+      padding-bottom: 36px;
+      border-bottom: 1px solid rgba(255,255,255,.08);
+      margin-bottom: 24px;
+    }
+    .footer-brand .logo-mark {
+      width: 36px; height: 36px;
+      background: var(--gold);
+      border-radius: 4px;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 12px;
+    }
+    .footer-brand .logo-mark svg { width: 20px; height: 20px; fill: var(--ink); }
+    .footer-brand p {
+      font-size: .8rem;
+      color: rgba(255,255,255,.45);
+      max-width: 240px;
+      line-height: 1.65;
+    }
+    .footer-nav h4 {
+      font-size: .7rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 14px;
+    }
+    .footer-nav ul li { margin-bottom: 8px; }
+    .footer-nav ul li a {
+      font-size: .8rem;
+      color: rgba(255,255,255,.5);
+      transition: color .2s;
+    }
+    .footer-nav ul li a:hover { color: var(--white); }
+    .footer-bottom {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: .72rem;
+      color: rgba(255,255,255,.3);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 1024px) {
+      .categories { grid-template-columns: repeat(2, 1fr); }
+      .articles-grid { grid-template-columns: 1fr 1fr; }
+      .article-card.featured { grid-column: span 2; }
+    }
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .mission, .involve { grid-template-columns: 1fr; gap: 40px; }
+      .articles-grid { grid-template-columns: 1fr; }
+      .article-card.featured { grid-column: span 1; }
+      .categories { grid-template-columns: 1fr 1fr; }
+      .footer-top { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav>
+  <a href="./index.html" class="nav-logo">
+    <div class="logo-mark">
+      <svg viewBox="0 0 24 24"><path d="M3 17l4-8 4 5 3-3 4 6H3z"/></svg>
+    </div>
+    <span>Finance Perspective</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="./index.html">Home</a></li>
+    <li><a href="about.html">About Us</a></li>
+    <li class="dropdown">
+      <a href="articles.html">Articles</a>
+      <div class="dropdown-menu">
+        <a href="articles.html">Article Hub</a>
+        <a href="articles.html">Smart Money Habits</a>
+        <a href="articles.html">Investing &amp; Building Wealth</a>
+        <a href="articles.html">Financial Education</a>
+        <a href="articles.html">Experienced Finance Stories</a>
+      </div>
+    </li>
+    <li><a href="get-involved.html">Get Involved</a></li>
+    <li><a href="join-our-team.html">Join Our Team</a></li>
+    <li><a href="contact.html" class="nav-cta">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-eyebrow">Student-Led Financial Media</div>
+    <h1>Money Made Clear.<br><em>Insights Made Simple.</em></h1>
+    <p>Finance Perspective is a student-led platform where you can share and discover real insights about finance. We're dedicated to promoting financial literacy and empowering the next generation to make informed decisions and build a stronger financial future.</p>
+    <div class="hero-actions">
+      <a href="#articles" class="btn btn-gold">Explore Articles</a>
+      <a href="#involve" class="btn btn-outline">Get Involved</a>
+    </div>
+  </div>
+</section>
+
+<!-- ── TICKER ── -->
+<div class="ticker-strip" aria-hidden="true">
+  <div class="ticker-inner">
+    <span class="ticker-item"><span class="dot"></span>Smart Money Habits</span>
+    <span class="ticker-item"><span class="dot"></span>Investing &amp; Wealth Building</span>
+    <span class="ticker-item"><span class="dot"></span>Financial Education</span>
+    <span class="ticker-item"><span class="dot"></span>Experienced Finance Stories</span>
+    <span class="ticker-item"><span class="dot"></span>Student-Led Research</span>
+    <span class="ticker-item"><span class="dot"></span>Personal Finance</span>
+    <span class="ticker-item"><span class="dot"></span>Market Insights</span>
+    <!-- duplicate for seamless loop -->
+    <span class="ticker-item"><span class="dot"></span>Smart Money Habits</span>
+    <span class="ticker-item"><span class="dot"></span>Investing &amp; Wealth Building</span>
+    <span class="ticker-item"><span class="dot"></span>Financial Education</span>
+    <span class="ticker-item"><span class="dot"></span>Experienced Finance Stories</span>
+    <span class="ticker-item"><span class="dot"></span>Student-Led Research</span>
+    <span class="ticker-item"><span class="dot"></span>Personal Finance</span>
+    <span class="ticker-item"><span class="dot"></span>Market Insights</span>
+  </div>
+</div>
+
+<!-- ── MISSION ── -->
+<section class="mission">
+  <div class="mission-text">
+    <h2>Empowering the <span>next generation</span> of financial thinkers.</h2>
+    <p>We believe financial literacy shouldn't be locked behind expensive courses or reserved for adults. Finance Perspective was built by students, for students — translating complex topics into clear, actionable insights everyone can use.</p>
+    <a href="#" class="btn btn-gold" style="display:inline-flex;">Learn About Us</a>
+  </div>
+  <div class="mission-stats">
+    <div class="stat-card">
+      <div class="num">5+</div>
+      <div class="label">Article Categories</div>
+    </div>
+    <div class="stat-card">
+      <div class="num">100%</div>
+      <div class="label">Student-Led</div>
+    </div>
+    <div class="stat-card">
+      <div class="num">Free</div>
+      <div class="label">Always Accessible</div>
+    </div>
+    <div class="stat-card">
+      <div class="num">Vol.</div>
+      <div class="label">Hours for Writers</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── ARTICLES ── -->
+<section class="section" id="articles">
+  <div class="section-header">
+    <h2>Browse by Category</h2>
+    <a href="#">View All Articles →</a>
+  </div>
+
+  <div class="categories">
+    <div class="category-card">
+      <div class="cat-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
+      </div>
+      <h3>Smart Money Habits</h3>
+      <p>Budgeting, saving, and everyday financial decisions made simple.</p>
+    </div>
+    <div class="category-card">
+      <div class="cat-icon">
+        <svg viewBox="0 0 24 24"><path d="M3 17l4-8 4 5 3-3 4 6H3z"/></svg>
+      </div>
+      <h3>Investing &amp; Building Wealth</h3>
+      <p>Stocks, index funds, compounding — your path to long-term wealth.</p>
+    </div>
+    <div class="category-card">
+      <div class="cat-icon">
+        <svg viewBox="0 0 24 24"><path d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm7 14l6-6-1.41-1.41L12 14.17l-2.59-2.58L8 13l4 4z"/></svg>
+      </div>
+      <h3>Financial Education</h3>
+      <p>Core concepts in economics, credit, taxes, and financial systems.</p>
+    </div>
+    <div class="category-card">
+      <div class="cat-icon">
+        <svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
+      </div>
+      <h3>Experienced Finance Stories</h3>
+      <p>Real-world stories and perspectives from people in the field.</p>
+    </div>
+  </div>
+
+  <div class="section-header" style="margin-top: 0;">
+    <h2>Featured Articles</h2>
+    <a href="#">See More →</a>
+  </div>
+
+  <div class="articles-grid">
+    <div class="article-card featured">
+      <div class="card-img">
+        <span class="card-tag">Investing</span>
+      </div>
+      <div class="card-body">
+        <h3>Why Every Student Should Start Investing Before Age 20</h3>
+        <p>The power of compound interest is most dramatic when you start early. We break down exactly how a small monthly contribution today can change your financial life by 30.</p>
+        <div class="card-meta">Finance Perspective Staff · 5 min read</div>
+      </div>
+    </div>
+    <div class="article-card">
+      <div class="card-img">
+        <span class="card-tag">Habits</span>
+      </div>
+      <div class="card-body">
+        <h3>The 50/30/20 Rule: Does It Still Work?</h3>
+        <p>A closer look at one of the most popular budgeting frameworks and how to adapt it for today's economy.</p>
+        <div class="card-meta">Smart Money · 4 min read</div>
+      </div>
+    </div>
+    <div class="article-card">
+      <div class="card-img">
+        <span class="card-tag">Education</span>
+      </div>
+      <div class="card-body">
+        <h3>What Is a Credit Score and Why Does It Matter?</h3>
+        <p>Your credit score affects apartments, loans, and even jobs. Here's everything you need to know to build yours from scratch.</p>
+        <div class="card-meta">Financial Ed · 3 min read</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── GET INVOLVED ── -->
+<section class="involve" id="involve">
+  <div>
+    <h2>Shape the Future of <em>Financial Literacy.</em></h2>
+    <p>Finance Perspective runs on the passion of student contributors. Whether you want to write, edit, design, or just spread the word — there's a place for you on our team. Earn community service hours while making a real impact.</p>
+    <a href="#" class="btn btn-gold">Join Our Team →</a>
+  </div>
+  <div class="involve-cards">
+    <div class="involve-card">
+      <div class="ic-icon">
+        <svg viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>
+      </div>
+      <div>
+        <h4>Write Articles</h4>
+        <p>Submit original finance articles and earn community service hours for your contribution.</p>
+      </div>
+    </div>
+    <div class="involve-card">
+      <div class="ic-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 2a5 5 0 1 1 0 10A5 5 0 0 1 12 2zm0 12c5.33 0 8 2.67 8 4v2H4v-2c0-1.33 2.67-4 8-4z"/></svg>
+      </div>
+      <div>
+        <h4>Join the Team</h4>
+        <p>Take on editorial, design, or outreach roles and help grow the platform.</p>
+      </div>
+    </div>
+    <div class="involve-card">
+      <div class="ic-icon">
+        <svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92s2.92-1.31 2.92-2.92c0-1.61-1.31-2.92-2.92-2.92z"/></svg>
+      </div>
+      <div>
+        <h4>Spread the Word</h4>
+        <p>Share Finance Perspective with your network and help us reach more students.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CONTACT ── -->
+<section class="contact-strip" id="contact">
+  <h2>Get In Touch</h2>
+  <p>Have a question, article pitch, or partnership idea? We'd love to hear from you.</p>
+  <a href="mailto:financeperspective.contact@gmail.com" class="email-link">financeperspective.contact@gmail.com</a>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="logo-mark">
+        <svg viewBox="0 0 24 24"><path d="M3 17l4-8 4 5 3-3 4 6H3z"/></svg>
+      </div>
+      <p>A student-led platform dedicated to financial literacy and empowering the next generation.</p>
+    </div>
+    <div class="footer-nav">
+      <h4>Navigate</h4>
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Articles</a></li>
+        <li><a href="#">Get Involved</a></li>
+      </ul>
+    </div>
+    <div class="footer-nav">
+      <h4>Articles</h4>
+      <ul>
+        <li><a href="#">Article Hub</a></li>
+        <li><a href="#">Smart Money Habits</a></li>
+        <li><a href="#">Investing &amp; Wealth</a></li>
+        <li><a href="#">Financial Education</a></li>
+        <li><a href="#">Finance Stories</a></li>
+      </ul>
+    </div>
+    <div class="footer-nav">
+      <h4>Connect</h4>
+      <ul>
+        <li><a href="#">Join Our Team</a></li>
+        <li><a href="mailto:financeperspective.contact@gmail.com">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Finance Perspective. All rights reserved.</span>
+    <span>Student-Led · Nonprofit · Financial Literacy</span>
+  </div>
+</footer>
+
+</body>
+</html>

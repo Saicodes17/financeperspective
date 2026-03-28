@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Articles — Finance Perspective</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink:    #0d1117;
+      --mid:    #3d4451;
+      --muted:  #7a8394;
+      --rule:   #e2e6ed;
+      --paper:  #f7f8fa;
+      --white:  #ffffff;
+      --gold:   #c9a84c;
+      --gold-lt:#e8d18a;
+      --teal:   #1a6b5a;
+      --teal-lt:#eaf3f0;
+      --serif:  'Playfair Display', Georgia, serif;
+      --sans:   'DM Sans', system-ui, sans-serif;
+      --radius: 6px;
+      --shadow: 0 2px 20px rgba(0,0,0,.07);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--sans); color: var(--ink); background: var(--white); line-height: 1.6; }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+
+    /* NAV */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: var(--white); border-bottom: 1px solid var(--rule);
+      padding: 0 5vw; display: flex; align-items: center; justify-content: space-between;
+      height: 68px;
+    }
+    .nav-logo { display: flex; align-items: center; gap: 10px; }
+    .nav-logo .logo-mark {
+      width: 36px; height: 36px; background: var(--ink);
+      border-radius: 4px; display: flex; align-items: center; justify-content: center;
+    }
+    .nav-logo .logo-mark svg { width: 20px; height: 20px; fill: var(--gold); }
+    .nav-logo span { font-family: var(--serif); font-size: 1.1rem; font-weight: 700; letter-spacing: .02em; color: var(--ink); }
+    .nav-links { display: flex; align-items: center; gap: 6px; }
+    .nav-links a {
+      font-size: .78rem; font-weight: 600; letter-spacing: .09em;
+      text-transform: uppercase; color: var(--mid);
+      padding: 6px 12px; border-radius: var(--radius);
+      transition: color .2s, background .2s;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--ink); background: var(--paper); }
+    .nav-links .dropdown { position: relative; }
+    .nav-links .dropdown > a::after { content: ' ▾'; font-size: .65rem; opacity: .6; }
+    .dropdown-menu {
+      display: none; position: absolute; top: calc(100% + 8px); left: 0;
+      background: var(--white); border: 1px solid var(--rule);
+      border-radius: var(--radius); box-shadow: var(--shadow);
+      min-width: 220px; overflow: hidden; z-index: 200;
+    }
+    .dropdown-menu a {
+      display: block; padding: 10px 18px; font-size: .78rem;
+      color: var(--mid); border-bottom: 1px solid var(--rule);
+      text-transform: none; letter-spacing: .02em; font-weight: 500;
+    }
+    .dropdown-menu a:last-child { border-bottom: none; }
+    .dropdown-menu a:hover { color: var(--teal); background: var(--teal-lt); }
+    .dropdown:hover .dropdown-menu { display: block; }
+    .nav-cta { background: var(--ink) !important; color: var(--white) !important; border-radius: var(--radius) !important; }
+    .nav-cta:hover { background: var(--teal) !important; color: var(--white) !important; }
+
+    /* PAGE HERO */
+    .page-hero {
+      background: var(--ink); padding: 80px 5vw 70px;
+      position: relative; overflow: hidden;
+    }
+    .page-hero::before {
+      content: ''; position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(201,168,76,.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(201,168,76,.08) 1px, transparent 1px);
+      background-size: 48px 48px; pointer-events: none;
+    }
+    .page-hero::after {
+      content: ''; position: absolute; bottom: 0; left: 5vw;
+      width: 72px; height: 3px; background: var(--gold);
+    }
+    .page-hero-inner { position: relative; max-width: 680px; }
+    .page-eyebrow {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-size: .72rem; font-weight: 600; letter-spacing: .14em;
+      text-transform: uppercase; color: var(--gold); margin-bottom: 18px;
+    }
+    .page-eyebrow::before { content: ''; display: block; width: 28px; height: 1px; background: var(--gold); }
+    .page-hero h1 {
+      font-family: var(--serif); font-size: clamp(2.2rem, 4vw, 3.2rem);
+      font-weight: 700; color: var(--white); line-height: 1.15; margin-bottom: 18px;
+    }
+    .page-hero h1 em { font-style: italic; color: var(--gold-lt); }
+    .page-hero p { font-size: 1rem; color: rgba(255,255,255,.65); max-width: 540px; line-height: 1.75; }
+
+    /* CATEGORY FILTER */
+    .filter-bar {
+      padding: 28px 5vw;
+      border-bottom: 1px solid var(--rule);
+      display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+    }
+    .filter-btn {
+      font-family: var(--sans); font-size: .75rem; font-weight: 600;
+      letter-spacing: .07em; text-transform: uppercase;
+      padding: 8px 18px; border-radius: 20px;
+      border: 1px solid var(--rule); background: var(--white);
+      color: var(--mid); cursor: pointer; transition: all .2s;
+    }
+    .filter-btn:hover { border-color: var(--gold); color: var(--ink); }
+    .filter-btn.active {
+      background: var(--ink); color: var(--white); border-color: var(--ink);
+    }
+
+    /* FEATURED */
+    .featured-section { padding: 56px 5vw 0; }
+    .section-label {
+      font-size: .72rem; font-weight: 700; letter-spacing: .14em;
+      text-transform: uppercase; color: var(--gold);
+      display: inline-flex; align-items: center; gap: 10px; margin-bottom: 24px;
+    }
+    .section-label::before { content: ''; display: block; width: 28px; height: 1px; background: var(--gold); }
+
+    .featured-card {
+      display: grid; grid-template-columns: 1.2fr 1fr;
+      border: 1px solid var(--rule); border-radius: 8px; overflow: hidden;
+      margin-bottom: 56px; transition: box-shadow .2s;
+    }
+    .featured-card:hover { box-shadow: var(--shadow); }
+    .featured-img {
+      background: linear-gradient(135deg, var(--ink) 0%, var(--teal) 100%);
+      min-height: 320px; display: flex; align-items: flex-end; padding: 32px;
+      position: relative; overflow: hidden;
+    }
+    .featured-img::before {
+      content: '';
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(201,168,76,.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(201,168,76,.06) 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+    .featured-img-inner { position: relative; }
+    .card-tag {
+      display: inline-block; background: var(--gold); color: var(--ink);
+      font-size: .66rem; font-weight: 700; letter-spacing: .1em;
+      text-transform: uppercase; padding: 3px 10px; border-radius: 2px;
+    }
+    .featured-body {
+      padding: 40px; display: flex; flex-direction: column; justify-content: center;
+    }
+    .featured-body .card-tag { margin-bottom: 16px; }
+    .featured-body h2 {
+      font-family: var(--serif); font-size: 1.6rem; font-weight: 700;
+      line-height: 1.3; margin-bottom: 14px;
+    }
+    .featured-body p { font-size: .88rem; color: var(--muted); line-height: 1.75; margin-bottom: 24px; }
+    .card-meta { font-size: .75rem; color: var(--muted); font-weight: 500; display: flex; align-items: center; gap: 8px; }
+    .card-meta::before { content: ''; display: inline-block; width: 16px; height: 1px; background: var(--gold); }
+    .read-link {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: .78rem; font-weight: 600; letter-spacing: .07em;
+      text-transform: uppercase; color: var(--teal);
+      margin-top: 16px; transition: gap .2s;
+    }
+    .read-link:hover { gap: 10px; }
+
+    /* ARTICLES GRID */
+    .articles-section { padding: 40px 5vw 72px; }
+    .articles-section h2 {
+      font-family: var(--serif); font-size: 1.4rem; font-weight: 700;
+      margin-bottom: 28px; padding-bottom: 16px; border-bottom: 1px solid var(--rule);
+    }
+    .articles-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+      margin-bottom: 48px;
+    }
+    .article-card {
+      border: 1px solid var(--rule); border-radius: var(--radius);
+      overflow: hidden; background: var(--white);
+      transition: box-shadow .2s, transform .2s;
+    }
+    .article-card:hover { box-shadow: var(--shadow); transform: translateY(-3px); }
+    .card-img {
+      height: 150px; display: flex; align-items: flex-end; padding: 16px;
+    }
+    .cat-smart    { background: linear-gradient(135deg, #1a4a3a, var(--teal)); }
+    .cat-invest   { background: linear-gradient(135deg, var(--ink), #1c3a5e); }
+    .cat-edu      { background: linear-gradient(135deg, #2a1f4e, var(--ink)); }
+    .cat-stories  { background: linear-gradient(135deg, #3a2a1a, #1a1a1a); }
+    .card-body { padding: 20px; }
+    .card-body h3 {
+      font-family: var(--serif); font-size: .98rem; font-weight: 600;
+      line-height: 1.4; margin-bottom: 8px;
+    }
+    .card-body p { font-size: .78rem; color: var(--muted); line-height: 1.65; margin-bottom: 14px; }
+
+    /* CATEGORY SECTIONS */
+    .cat-section { padding: 56px 5vw; border-top: 1px solid var(--rule); }
+    .cat-header {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 28px;
+    }
+    .cat-header h2 { font-family: var(--serif); font-size: 1.4rem; font-weight: 700; }
+    .cat-header a { font-size: .75rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--teal); }
+    .cat-header a:hover { text-decoration: underline; }
+    .cat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+
+    /* SUBMIT CTA */
+    .submit-cta {
+      background: var(--teal); padding: 64px 5vw;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 40px; flex-wrap: wrap;
+    }
+    .submit-cta h2 {
+      font-family: var(--serif); font-size: clamp(1.5rem, 2.5vw, 2rem);
+      font-weight: 700; color: var(--white);
+    }
+    .submit-cta h2 em { font-style: italic; color: var(--gold-lt); }
+    .submit-cta p { color: rgba(255,255,255,.7); font-size: .9rem; margin-top: 8px; max-width: 480px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 13px 28px; font-family: var(--sans); font-size: .82rem;
+      font-weight: 600; letter-spacing: .06em; text-transform: uppercase;
+      border-radius: var(--radius); cursor: pointer; border: none; transition: all .22s;
+      white-space: nowrap;
+    }
+    .btn-gold { background: var(--gold); color: var(--ink); }
+    .btn-gold:hover { background: var(--gold-lt); transform: translateY(-1px); }
+    .btn-white { background: var(--white); color: var(--teal); }
+    .btn-white:hover { background: var(--paper); transform: translateY(-1px); }
+
+    /* FOOTER */
+    footer { background: var(--ink); padding: 48px 5vw 28px; }
+    .footer-top {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      gap: 40px; padding-bottom: 36px;
+      border-bottom: 1px solid rgba(255,255,255,.08); margin-bottom: 24px;
+    }
+    .footer-brand .logo-mark {
+      width: 36px; height: 36px; background: var(--gold);
+      border-radius: 4px; display: flex; align-items: center; justify-content: center; margin-bottom: 12px;
+    }
+    .footer-brand .logo-mark svg { width: 20px; height: 20px; fill: var(--ink); }
+    .footer-brand p { font-size: .8rem; color: rgba(255,255,255,.45); max-width: 240px; line-height: 1.65; }
+    .footer-nav h4 { font-size: .7rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); margin-bottom: 14px; }
+    .footer-nav ul li { margin-bottom: 8px; }
+    .footer-nav ul li a { font-size: .8rem; color: rgba(255,255,255,.5); transition: color .2s; }
+    .footer-nav ul li a:hover { color: var(--white); }
+    .footer-bottom { display: flex; justify-content: space-between; align-items: center; font-size: .72rem; color: rgba(255,255,255,.3); }
+
+    @media (max-width: 1024px) {
+      .articles-grid, .cat-row { grid-template-columns: 1fr 1fr; }
+      .featured-card { grid-template-columns: 1fr; }
+      .featured-img { min-height: 200px; }
+    }
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .articles-grid, .cat-row { grid-template-columns: 1fr; }
+      .submit-cta { flex-direction: column; }
+      .footer-top { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="index.html" class="nav-logo">
+    <div class="logo-mark">
+      <svg viewBox="0 0 24 24"><path d="M3 17l4-8 4 5 3-3 4 6H3z"/></svg>
+    </div>
+    <span>Finance Perspective</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About Us</a></li>
+    <li class="dropdown">
+      <a href="articles.html" class="active">Articles</a>
+      <div class="dropdown-menu">
+        <a href="#smart-money">Smart Money Habits</a>
+        <a href="#investing">Investing &amp; Building Wealth</a>
+        <a href="#education">Financial Education</a>
+        <a href="#stories">Experienced Finance Stories</a>
+      </div>
+    </li>
+    <li><a href="get-involved.html">Get Involved</a></li>
+    <li><a href="join-our-team.html">Join Our Team</a></li>
+    <li><a href="contact.html" class="nav-cta">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- PAGE HERO -->
+<section class="page-hero">
+  <div class="page-hero-inner">
+    <div class="page-eyebrow">Article Hub</div>
+    <h1>Finance, <em>Explained Simply.</em></h1>
+    <p>Browse articles written by students, for students. From budgeting basics to investing strategies — find the insight you need to make smarter financial decisions.</p>
+  </div>
+</section>
+
+<!-- FILTER BAR -->
+<div class="filter-bar">
+  <button class="filter-btn active" onclick="filterArticles('all', this)">All Articles</button>
+  <button class="filter-btn" onclick="filterArticles('smart', this)">Smart Money Habits</button>
+  <button class="filter-btn" onclick="filterArticles('invest', this)">Investing &amp; Wealth</button>
+  <button class="filter-btn" onclick="filterArticles('edu', this)">Financial Education</button>
+  <button class="filter-btn" onclick="filterArticles('stories', this)">Finance Stories</button>
+</div>
+
+<!-- FEATURED -->
+<section class="featured-section">
+  <div class="section-label">Editor's Pick</div>
+  <div class="featured-card">
+    <div class="featured-img">
+      <div class="featured-img-inner">
+        <span class="card-tag">Investing</span>
+      </div>
+    </div>
+    <div class="featured-body">
+      <span class="card-tag">Featured</span>
+      <h2>Why Every Student Should Start Investing Before Age 20</h2>
+      <p>The power of compound interest is most dramatic when you start early. We break down exactly how a small monthly contribution today can completely change your financial life by 30 — with real numbers.</p>
+      <div class="card-meta">Finance Perspective Staff · 5 min read · Investing</div>
+      <a href="#" class="read-link">Read Article →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ALL ARTICLES -->
+<section class="articles-section">
+  <h2>All Articles</h2>
+  <div class="articles-grid" id="articlesGrid">
+
+    <div class="article-card" data-cat="smart">
+      <div class="card-img cat-smart"><span class="card-tag">Habits</span></div>
+      <div class="card-body">
+        <h3>The 50/30/20 Rule: Does It Still Work in Today's Economy?</h3>
+        <p>A closer look at one of the most popular budgeting frameworks and how to adapt it for rising costs.</p>
+        <div class="card-meta">Smart Money · 4 min read</div>
+      </div>
+    </div>
+
+    <div class="article-card" data-cat="edu">
+      <div class="card-img cat-edu"><span class="card-tag">Education</span></div>
+      <div class="card-body">
+        <h3>What Is a Credit Score and Why Does It Matter?</h3>
+        <p>Your credit score affects apartments, loans, and even job applications. Here's everything you need to know.</p>
+        <div class="card-meta">Financial Ed · 3 min read</div>
+      </div>
+    </div>
+
+    <div class="article-card" data-cat="invest">
+      <div class="card-img cat-invest"><span class="card-tag">Investing</span></div>
+      <div class="card-body">
+        <h3>Index Funds vs. Picking Stocks: What's Better for Beginners?</h3>
+        <p>We compare the two most common investment approaches and explain which one the data actually supports.</p>
+        <div class="card-meta">Investing · 6 min read</div>
+      </div>
+    </div>
+
+    <div class="article-card" data-cat="smart">
+      <div class="card-img cat-smart"><span class="card-tag">Habits</span></div>
+      <div class="card-body">
+        <h3>How to Build an Emergency Fund From Scratch</h3>
+        <p>No income yet? No problem. Here's how to start building a financial safety net even as a student.</p>
+        <div class="card-meta">Smart Money · 4 min read</div>
+      </div>
+    </div>
+
+    <div class="article-card" data-cat="stories">
+      <div class="card-img cat-stories"><span class="card-tag">Stories</span></div>
+      <div class="card-body">
+        <h3>I Started Investing at 16 — Here's What I Learned</h3>
+        <p>A student shares their firsthand experience opening a brokerage account and the lessons that followed.</p>
+        <div class="card-meta">Finance Stories · 5 min read</div>
+      </div>
+    </div>
+
+    <div class="article-card" data-cat="edu">
+      <div class="card-img cat-edu"><span class="card-tag">Education</span></div>
+      <div class="card-body">
+        <h3>Understanding Inflation: Why Your Money Is Worth Less Over Time</h3>
+        <p>A plain-English breakdown of inflation, how it's measured, and what it actually means for your wallet.</p>
+        <div class="card-meta">Financial Ed · 4 min read</div>
+      </div>
+    </div>
+
+    <div class="article-card" data-cat="invest">
+      <div class="card-img cat-invest"><span class="card-tag">Investing</span></div>
+      <div class="card-body">
+        <h3>What Is a Roth IRA and Should You Open One Now?</h3>
+        <p>If you have earned income, a Roth IRA might be the single best financial move you can make as a teenager.</p>
+        <div class="card-meta">Investing · 5 min read</div>
+      </div>
+    </div>
+
+    <div class="article-card" data-cat="smart">
+      <div class="card-img cat-smart"><span class="card-tag">Habits</span></div>
+      <div class="card-body">
+        <h3>5 Money Habits to Build Before You Graduate High School</h3>
+        <p>The financial habits you build now will follow you for life. Here are five that actually make a difference.</p>
+        <div class="card-meta">Smart Money · 3 min read</div>
+      </div>
+    </div>
+
+    <div class="article-card" data-cat="stories">
+      <div class="card-img cat-stories"><span class="card-tag">Stories</span></div>
+      <div class="card-body">
+        <h3>How a Financial Advisor Thinks About Risk</h3>
+        <p>We sat down with a finance professional to understand how experts approach investment risk at every stage of life.</p>
+        <div class="card-meta">Finance Stories · 7 min read</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CATEGORY SECTIONS -->
+<section class="cat-section" id="smart-money">
+  <div class="cat-header">
+    <h2>Smart Money Habits</h2>
+    <a href="#">View All →</a>
+  </div>
+  <div class="cat-row">
+    <div class="article-card">
+      <div class="card-img cat-smart"><span class="card-tag">Habits</span></div>
+      <div class="card-body">
+        <h3>How to Actually Stick to a Budget in College</h3>
+        <p>Budgeting is easy to start and hard to maintain. These strategies make it stick.</p>
+        <div class="card-meta">Smart Money · 4 min read</div>
+      </div>
+    </div>
+    <div class="article-card">
+      <div class="card-img cat-smart"><span class="card-tag">Habits</span></div>
+      <div class="card-body">
+        <h3>The Psychology Behind Why We Overspend</h3>
+        <p>Understanding the mental triggers behind spending is the first step to changing them.</p>
+        <div class="card-meta">Smart Money · 5 min read</div>
+      </div>
+    </div>
+    <div class="article-card">
+      <div class="card-img cat-smart"><span class="card-tag">Habits</span></div>
+      <div class="card-body">
+        <h3>Saving vs. Investing: What Should You Do First?</h3>
+        <p>A clear framework for deciding when to save cash and when to start putting money to work.</p>
+        <div class="card-meta">Smart Money · 3 min read</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cat-section" id="investing">
+  <div class="cat-header">
+    <h2>Investing &amp; Building Wealth</h2>
+    <a href="#">View All →</a>
+  </div>
+  <div class="cat-row">
+    <div class="article-card">
+      <div class="card-img cat-invest"><span class="card-tag">Investing</span></div>
+      <div class="card-body">
+        <h3>Compound Interest: The Most Powerful Force in Finance</h3>
+        <p>Einstein allegedly called it the eighth wonder of the world. Here's why he wasn't wrong.</p>
+        <div class="card-meta">Investing · 4 min read</div>
+      </div>
+    </div>
+    <div class="article-card">
+      <div class="card-img cat-invest"><span class="card-tag">Investing</span></div>
+      <div class="card-body">
+        <h3>How to Read a Stock Chart as a Complete Beginner</h3>
+        <p>Candlesticks, moving averages, volume — demystified in plain English.</p>
+        <div class="card-meta">Investing · 6 min read</div>
+      </div>
+    </div>
+    <div class="article-card">
+      <div class="card-img cat-invest"><span class="card-tag">Investing</span></div>
+      <div class="card-body">
+        <h3>Dollar-Cost Averaging: The Strategy That Removes Emotion</h3>
+        <p>Why investing the same amount every month, regardless of the market, beats trying to time it.</p>
+        <div class="card-meta">Investing · 4 min read</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cat-section" id="education">
+  <div class="cat-header">
+    <h2>Financial Education</h2>
+    <a href="#">View All →</a>
+  </div>
+  <div class="cat-row">
+    <div class="article-card">
+      <div class="card-img cat-edu"><span class="card-tag">Education</span></div>
+      <div class="card-body">
+        <h3>How Taxes Work: A Student's Guide to the Basics</h3>
+        <p>Income tax, deductions, and filing — explained from scratch for people who've never filed before.</p>
+        <div class="card-meta">Financial Ed · 5 min read</div>
+      </div>
+    </div>
+    <div class="article-card">
+      <div class="card-img cat-edu"><span class="card-tag">Education</span></div>
+      <div class="card-body">
+        <h3>What Is the Federal Reserve and Why Should You Care?</h3>
+        <p>The Fed sets interest rates that affect mortgages, credit cards, and savings accounts — here's how.</p>
+        <div class="card-meta">Financial Ed · 5 min read</div>
+      </div>
+    </div>
+    <div class="article-card">
+      <div class="card-img cat-edu"><span class="card-tag">Education</span></div>
+      <div class="card-body">
+        <h3>Good Debt vs. Bad Debt: Is There Really a Difference?</h3>
+        <p>Not all debt is created equal. Understanding the difference could save you thousands.</p>
+        <div class="card-meta">Financial Ed · 4 min read</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cat-section" id="stories">
+  <div class="cat-header">
+    <h2>Experienced Finance Stories</h2>
+    <a href="#">View All →</a>
+  </div>
+  <div class="cat-row">
+    <div class="article-card">
+      <div class="card-img cat-stories"><span class="card-tag">Stories</span></div>
+      <div class="card-body">
+        <h3>From Broke College Student to Financially Free at 30</h3>
+        <p>One person's decade-long journey from debt to financial independence — and the decisions that made it possible.</p>
+        <div class="card-meta">Finance Stories · 8 min read</div>
+      </div>
+    </div>
+    <div class="article-card">
+      <div class="card-img cat-stories"><span class="card-tag">Stories</span></div>
+      <div class="card-body">
+        <h3>What Working on Wall Street Taught Me About Money</h3>
+        <p>An insider's perspective on how finance professionals really think about wealth and risk.</p>
+        <div class="card-meta">Finance Stories · 6 min read</div>
+      </div>
+    </div>
+    <div class="article-card">
+      <div class="card-img cat-stories"><span class="card-tag">Stories</span></div>
+      <div class="card-body">
+        <h3>My Biggest Money Mistake — and What I Wish I Knew</h3>
+        <p>A candid look at a costly financial error and the lessons every young person should hear before making it.</p>
+        <div class="card-meta">Finance Stories · 5 min read</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SUBMIT CTA -->
+<div class="submit-cta">
+  <div>
+    <h2>Have a story or insight to <em>share?</em></h2>
+    <p>Write for Finance Perspective and earn community service hours. We welcome student writers of all experience levels.</p>
+  </div>
+  <div style="display:flex; gap:14px; flex-wrap:wrap;">
+    <a href="join-our-team.html" class="btn btn-gold">Write for Us</a>
+    <a href="contact.html" class="btn btn-white">Get in Touch</a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="logo-mark">
+        <svg viewBox="0 0 24 24"><path d="M3 17l4-8 4 5 3-3 4 6H3z"/></svg>
+      </div>
+      <p>A student-led platform dedicated to financial literacy and empowering the next generation.</p>
+    </div>
+    <div class="footer-nav">
+      <h4>Navigate</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="articles.html">Articles</a></li>
+        <li><a href="get-involved.html">Get Involved</a></li>
+      </ul>
+    </div>
+    <div class="footer-nav">
+      <h4>Articles</h4>
+      <ul>
+        <li><a href="#smart-money">Smart Money Habits</a></li>
+        <li><a href="#investing">Investing &amp; Wealth</a></li>
+        <li><a href="#education">Financial Education</a></li>
+        <li><a href="#stories">Finance Stories</a></li>
+      </ul>
+    </div>
+    <div class="footer-nav">
+      <h4>Connect</h4>
+      <ul>
+        <li><a href="join-our-team.html">Join Our Team</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Finance Perspective. All rights reserved.</span>
+    <span>Student-Led · Nonprofit · Financial Literacy</span>
+  </div>
+</footer>
+
+<script>
+  function filterArticles(cat, btn) {
+    // update active button
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+
+    // filter cards
+    document.querySelectorAll('#articlesGrid .article-card').forEach(card => {
+      if (cat === 'all' || card.dataset.cat === cat) {
+        card.style.display = 'block';
+      } else {
+        card.style.display = 'none';
+      }
+    });
+  }
+</script>
+
+</body>
+</html>
